@@ -1,0 +1,16 @@
+{
+  "$schema": "https://cloud.modelence.com/schema/modelence.config.json?version=1",
+  "resources": {
+    "app": {
+      "type": "service",
+      "dockerfile": "Dockerfile",
+      "ports": [8080],
+      "healthCheck": { "type": "http", "path": "/healthz" }
+    }
+  },
+  "env": {
+    "UUID": { "type": "secret", "required": true },
+    "WS_PATH": { "type": "text", "required": true },
+    "XRAY_TRANSPORT": { "type": "text", "required": true, "value": "ws" }
+  }
+}
